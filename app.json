@@ -2,7 +2,7 @@
   "expo": {
     "name": "Iran Tools",
     "slug": "iran-tools",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/images/iran-tools-icon.png",
     "scheme": "irantools",
@@ -13,6 +13,7 @@
     },
     "android": {
       "package": "com.shayanfarshad.irantools",
+      "versionCode": 3,
       "adaptiveIcon": {
         "backgroundColor": "#fafafa",
         "foregroundImage": "./assets/images/iran-tools-adaptive-foreground.png"

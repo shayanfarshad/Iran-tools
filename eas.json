@@ -2,6 +2,7 @@
   "build": {
     "development": { "developmentClient": true, "distribution": "internal" },
     "bazaar": { "android": { "buildType": "apk", "credentialsSource": "local" }, "env": { "IRAN_TOOLS_STORE": "bazaar" } },
+    "bazaar-aab": { "extends": "bazaar", "android": { "buildType": "app-bundle" } },
     "myket": { "android": { "buildType": "apk", "credentialsSource": "local" }, "env": { "IRAN_TOOLS_STORE": "myket" } }
   }
 }

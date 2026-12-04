@@ -16,7 +16,7 @@ import {
 
 export default function PremiumScreen() {
   const { t, language } = useLanguage();
-  const { isPremium, isBusy, isAvailable, price, error, purchase, restore } = usePremium();
+  const { isPremium, isTrial, isTrialAvailable, trialPrice, isBusy, isAvailable, price, error, purchase, startTrial, restore } = usePremium();
   const { colorScheme } = useTheme();
 
   const themeColors = getColors(colorScheme);
@@ -45,10 +45,26 @@ export default function PremiumScreen() {
 
         <View style={styles.upgradeSection}>
           <Text style={styles.upgradeHint}>{t("premiumDurationHint")}</Text>
-          {isPremium ? <Text style={styles.benefitsTitle}>{t("premiumActive")}</Text> : (
+          {isPremium && <Text style={styles.benefitsTitle}>{t(isTrial ? "premiumTrialActive" : "premiumActive")}</Text>}
+          {(!isPremium || isTrial) && (
             <Pressable accessibilityRole="button" disabled={!isAvailable || isBusy} onPress={() => void purchase()} style={[styles.upgradeButton, (!isAvailable || isBusy) && { opacity: 0.5 }]}>
               <Text style={styles.upgradeButtonText}>{isBusy ? t("billingLoading") : `${t("premiumBuy")}${price ? ` — ${price}` : ""}`}</Text>
             </Pressable>
+          )}
+          {!isPremium && isTrialAvailable && (
+            <>
+              <Pressable
+                accessibilityRole="button"
+                disabled={isBusy}
+                onPress={() => void startTrial()}
+                style={[styles.trialButton, isBusy && { opacity: 0.5 }]}
+              >
+                <Text style={styles.trialButtonText}>
+                  {isBusy ? t("billingLoading") : `${t("premiumStartTrial")}${trialPrice ? ` — ${trialPrice}` : ""}`}
+                </Text>
+              </Pressable>
+              <Text style={styles.upgradeHint}>{t("premiumTrialHint")}</Text>
+            </>
           )}
           <Pressable accessibilityRole="button" disabled={!isAvailable || isBusy} onPress={() => void restore()} style={styles.restoreButton}>
             <Text style={styles.benefit}>{t("premiumRestore")}</Text>
@@ -123,6 +139,21 @@ function createPremiumStyles(language: "fa" | "en", colors: ThemeColors) {
       alignItems: "center",
       justifyContent: "center",
       marginTop: spacing.md,
+    },
+    trialButton: {
+      minHeight: 56,
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.primary,
+      borderRadius: radius.lg,
+      alignItems: "center",
+      justifyContent: "center",
+      paddingHorizontal: spacing.lg,
+      marginTop: spacing.md,
+    },
+    trialButtonText: {
+      ...typography.bodyMedium,
+      color: colors.primary,
     },
     upgradeHint: {
       ...typography.caption,
