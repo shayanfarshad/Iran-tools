@@ -30,7 +30,7 @@ type LanguageContextValue = {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>("en");
+  const [language, setLanguage] = useState<Language>("fa");
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
@@ -39,7 +39,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     async function initializeLanguage() {
       const savedLanguage = await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY);
 
-      const initialLanguage: Language = savedLanguage === "fa" ? "fa" : "en";
+      const initialLanguage: Language = savedLanguage === "en" ? "en" : "fa";
 
       const shouldBeRTL = initialLanguage === "fa";
 

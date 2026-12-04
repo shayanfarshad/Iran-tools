@@ -190,6 +190,9 @@ export const translations = {
     premiumDurationHint:
       "Premium access lasts 90 days. Restore purchases using the same account in the same store.",
     premiumActive: "Premium is active",
+    premiumTrialActive: "Trial access is active — all Premium features are unlocked",
+    premiumStartTrial: "Start trial subscription",
+    premiumTrialHint: "Access all Premium features during your trial. Review the duration, price and renewal terms in Bazaar before confirming.",
     premiumBuy: "Buy 90-day access",
     premiumRestore: "Restore purchase",
     billingLoading: "Connecting to store…",
@@ -643,6 +646,9 @@ export const translations = {
     premiumDurationHint:
       "دسترسی به ابزارهای ویژه ۹۰ روز اعتبار دارد. بازیابی خرید با همان حساب و در همان فروشگاه انجام می‌شود.",
     premiumActive: "نسخهٔ ویژه فعال است",
+    premiumTrialActive: "دسترسی آزمایشی فعال است؛ همهٔ قابلیت‌های ویژه باز هستند",
+    premiumStartTrial: "شروع اشتراک آزمایشی",
+    premiumTrialHint: "در دورهٔ آزمایشی به همهٔ قابلیت‌های ویژه دسترسی داری. مدت، مبلغ و شرایط تمدید را پیش از تأیید در بازار بررسی کن.",
     premiumBuy: "خرید دسترسی ۹۰روزه",
     premiumRestore: "بازیابی خرید",
     billingLoading: "در حال ارتباط با فروشگاه…",

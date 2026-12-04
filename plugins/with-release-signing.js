@@ -34,6 +34,10 @@ module.exports = function withReleaseSigning(config) {
     source += `
 tasks.matching { it.name == "preReleaseBuild" }.configureEach {
     doFirst {
+        def store = System.getenv("IRAN_TOOLS_STORE") ?: "bazaar"
+        if (!(store in ["bazaar", "myket"])) {
+            throw new GradleException("Release requires a billing store: bazaar or myket.")
+        }
         def signing = android.buildTypes.release.signingConfig
         if (!signing?.storeFile || !signing.storeFile.exists() || !signing.storePassword || !signing.keyAlias || !signing.keyPassword) {
             throw new GradleException("Release signing is missing. Configure credentials.json (see credentials.example.json) or EAS credentials.")

@@ -8,7 +8,7 @@ module.exports = function withMarketBilling(config) {
       // RN's autolinking cache tracks config files, but not environment variables.
       // Invalidate only generated autolinking metadata when switching stores.
       const block = `${marker}
-def iranToolsStore = System.getenv("IRAN_TOOLS_STORE") ?: "none"
+def iranToolsStore = System.getenv("IRAN_TOOLS_STORE") ?: "bazaar"
 if (!(iranToolsStore in ["none", "bazaar", "myket"])) {
   throw new GradleException("Invalid IRAN_TOOLS_STORE")
 }
